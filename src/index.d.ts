@@ -6,6 +6,7 @@ export * from "./markupTypes";
 export * from "./messageTypes";
 export * from "./apiMethodsTypes";
 export * from "./passportTypes";
+export * from "./richTypes";
 export * from "./invoiceTypes";
 export * from "./languageTypes";
 export * from "./botCommandTypes";

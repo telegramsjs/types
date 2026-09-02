@@ -7,6 +7,7 @@ import type {
   ParseMode,
 } from "./messageTypes";
 import type { LabeledPrice } from "./invoiceTypes";
+import type { InputRichMessage } from "./richTypes";
 
 /** This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results. */
 export interface InlineQuery {
@@ -598,15 +599,17 @@ export interface InlineQueryResultCachedAudio {
   /** Content of the message to be sent instead of the audio */
   input_message_content?: InputMessageContent;
 }
-/** This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following 5 types:
+/** This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:
 
 - InputTextMessageContent
 - InputLocationMessageContent
+- InputRichMessageContent
 - InputVenueMessageContent
 - InputContactMessageContent
 - InputInvoiceMessageContent */
 export type InputMessageContent =
   | InputTextMessageContent
+  | InputRichMessageContent
   | InputLocationMessageContent
   | InputVenueMessageContent
   | InputContactMessageContent
@@ -622,6 +625,13 @@ export interface InputTextMessageContent {
   /** Link preview generation options for the message */
   link_preview_options?: LinkPreviewOptions;
 }
+
+/** Represents the content of a rich message to be sent as the result of an inline query. */
+export interface InputRichMessageContent {
+  /** The message to be sent */
+  rich_message: InputRichMessage;
+}
+
 /** Represents the content of a location message to be sent as the result of an inline query. */
 export interface InputLocationMessageContent {
   /** Latitude of the location in degrees */

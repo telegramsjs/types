@@ -36,9 +36,7 @@ export interface BotShortDescription {
  * By default, the menu button opens the list of bot commands.
  */
 export type MenuButton =
-  | MenuButtonCommands
-  | MenuButtonWebApp
-  | MenuButtonDefault;
+  MenuButtonCommands | MenuButtonWebApp | MenuButtonDefault;
 
 /**
  * Represents a menu button that opens the bot's list of commands.
