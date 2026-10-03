@@ -14,6 +14,7 @@ import type {
 import type { CallbackQuery } from "./markupTypes";
 import type {
   Message,
+  MessageGenerationStopped,
   MessageReactionCountUpdated,
   MessageReactionUpdated,
   Poll,
@@ -76,6 +77,9 @@ export interface Update {
 
   /** Messages were deleted from a connected business account */
   deleted_business_messages?: BusinessMessagesDeleted;
+
+  /** A user asked the bot to stop the generation of a message */
+  stopped_message_generation?: MessageGenerationStopped;
 
   /** New guest message. The bot can use the field Message.guest_query_id and the method answerGuestQuery to send a message in response. */
   guest_message?: Message & Update.NonChannel;
