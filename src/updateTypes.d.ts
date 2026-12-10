@@ -11,7 +11,11 @@ import type {
   ManagedBotUpdated,
   BotSubscriptionUpdated,
 } from "./manageTypes";
-import type { CallbackQuery } from "./markupTypes";
+import type {
+  CallbackQuery,
+  SharedWidgetQuery,
+  WidgetQuery,
+} from "./markupTypes";
 import type {
   Message,
   MessageGenerationStopped,
@@ -98,6 +102,12 @@ export interface Update {
 
   /** New incoming callback query */
   callback_query?: CallbackQuery;
+
+  /** New incoming query from a widget in a message sent by the bot or via the bot */
+  widget_query?: WidgetQuery;
+
+  /** New incoming query from a forwarded message with a shared widget */
+  shared_widget_query?: SharedWidgetQuery;
 
   /** New incoming shipping query. Only for invoices with flexible price. */
   shipping_query?: ShippingQuery;

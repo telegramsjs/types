@@ -20,6 +20,7 @@ import type {
   GiftInfo,
   Invoice,
   PaidMessagePriceChanged,
+  PaidMessagesWaived,
   RefundedPayment,
   SuccessfulPayment,
   SuggestedPostApprovalFailed,
@@ -29,9 +30,10 @@ import type {
   SuggestedPostPaid,
   SuggestedPostPrice,
   SuggestedPostRefunded,
+  TonWalletTransfer,
   UniqueGiftInfo,
 } from "./invoiceTypes";
-import type { RichBlock } from "./richTypes";
+import type { RichBlock, RichText } from "./richTypes";
 
 type MsgWith<P extends keyof Message> = Record<P, NonNullable<Message[P]>>;
 
@@ -97,8 +99,6 @@ export declare namespace Message {
     edit_date?: number;
     /** True, if the message can't be forwarded */
     has_protected_content?: true;
-    /** True, if the caption must be shown above the message media */
-    show_caption_above_media?: true;
     /** True, if the message was sent by an implicit action, for example, as an away or a greeting business message, or as a scheduled message */
     is_from_offline?: true;
     /** Signature of the post author for messages in channels, or the custom title of an anonymous group administrator */
@@ -113,10 +113,12 @@ export declare namespace Message {
     reply_markup?: InlineKeyboardMarkup;
   }
   export interface CaptionableMessage extends CommonMessage {
-    /** Caption for the animation, audio, document, photo, video or voice */
+    /** Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget */
     caption?: string;
     /** For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in the caption */
     caption_entities?: MessageEntity[];
+    /** True, if the caption must be shown above the message media or the widget */
+    show_caption_above_media?: true;
   }
   export interface MediaMessage extends CaptionableMessage {
     /** The unique identifier inside this chat of a media message group this message belongs to */
@@ -139,12 +141,14 @@ export declare namespace Message {
   export type VideoMessage = MediaMessage & MsgWith<"video">;
   export type VideoNoteMessage = CommonMessage & MsgWith<"video_note">;
   export type VoiceMessage = CaptionableMessage & MsgWith<"voice">;
+  export type WidgetMessage = CaptionableMessage & MsgWith<"widget">;
+  export type SharedWidgetMessage = WidgetMessage & { widget: { id: string } };
   export type ContactMessage = CommonMessage & MsgWith<"contact">;
   export type DiceMessage = CommonMessage & MsgWith<"dice">;
   export type GameMessage = CommonMessage & MsgWith<"game">;
   export type PollMessage = CommonMessage & MsgWith<"poll">;
   export type LocationMessage = CommonMessage & MsgWith<"location">;
-  export type PaidMediaMessage = CommonMessage & MsgWith<"paid_media">;
+  export type PaidMediaMessage = CaptionableMessage & MsgWith<"paid_media">;
   export type VenueMessage = LocationMessage & MsgWith<"venue">;
   export type DirectMessagePriceChangedMessage = ServiceMessage &
     MsgWith<"direct_message_price_changed">;
@@ -165,6 +169,8 @@ export declare namespace Message {
     MsgWith<"suggested_post_paid">;
   export type SuggestedPostRefundedMessage = ServiceMessage &
     MsgWith<"suggested_post_refunded">;
+  export type TonWalletTransferMessage = ServiceMessage &
+    MsgWith<"ton_wallet_transfer">;
   export type ChatOwnerLeftMessage = ServiceMessage &
     MsgWith<"chat_owner_left">;
   export type ChatOwnerChangedMessage = ServiceMessage &
@@ -240,6 +246,8 @@ export declare namespace Message {
     MsgWith<"gift_upgrade_sent">;
   export type PaidMessagePriceChangedMessage = ServiceMessage &
     MsgWith<"paid_message_price_changed">;
+  export type PaidMessagesWaivedMessage = ServiceMessage &
+    MsgWith<"paid_messages_waived">;
   export type VideoChatScheduledMessage = ServiceMessage &
     MsgWith<"video_chat_scheduled">;
   export type VideoChatStartedMessage = ServiceMessage &
@@ -280,6 +288,8 @@ export interface Message extends Message.MediaMessage {
   video_note?: VideoNote;
   /** Message is a voice message, information about the file */
   voice?: Voice;
+  /** Message is an HTML widget, information about the widget */
+  widget?: Widget;
   /** Message is a shared contact, information about the contact */
   contact?: Contact;
   /** Message is a dice with random value */
@@ -316,6 +326,8 @@ export interface Message extends Message.MediaMessage {
   suggested_post_paid?: SuggestedPostPaid;
   /** Service message: payment for a suggested post was refunded */
   suggested_post_refunded?: SuggestedPostRefunded;
+  /** Service message: a transfer with a TON wallet */
+  ton_wallet_transfer?: TonWalletTransfer;
   /** Service message: chat owner has left */
   chat_owner_left?: ChatOwnerLeft;
   /** Service message: chat owner has changed */
@@ -402,6 +414,8 @@ export interface Message extends Message.MediaMessage {
   unique_gift?: UniqueGiftInfo;
   /** Service message: the price for paid messages has changed in the chat */
   paid_message_price_changed?: PaidMessagePriceChanged;
+  /** Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars */
+  paid_messages_waived?: PaidMessagesWaived;
   /** Service message: the price for paid messages in the corresponding direct messages chat of a channel has changed */
   direct_message_price_changed?: DirectMessagePriceChanged;
   /** Service message: video chat scheduled */
@@ -602,7 +616,7 @@ export type ParseMode = "Markdown" | "MarkdownV2" | "HTML";
 
 export declare namespace MessageEntity {
   interface AbstractMessageEntity {
-    /** Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time) */
+    /** Type of the entity. Currently, can be “mention” (@username), “hashtag” (#hashtag or #hashtag@chatusername), “cashtag” ($USD or $USD@chatusername), “bot_command” (/start@jobs_bot), “url” (https://telegram.org), “email” (do-not-reply@telegram.org), “phone_number” (+1-212-555-0123), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (bold text), “italic” (italic text), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time) */
     type: string;
     /** Offset in UTF-16 code units to the start of the entity */
     offset: number;
@@ -618,6 +632,8 @@ export declare namespace MessageEntity {
       | "url"
       | "email"
       | "phone_number"
+      | "bank_card_number"
+      | "ton_address"
       | "bold"
       | "italic"
       | "underline"
@@ -667,11 +683,13 @@ export type MessageEntity =
 
 /** This object contains information about the quoted part of a message that is replied to by the given message. */
 export interface TextQuote {
-  /** Text of the quoted part of a message that is replied to by the given message */
+  /** Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message */
   text: string;
   /** Special entities that appear in the quote. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are kept in quotes. */
   entities?: MessageEntity[];
-  /** Approximate quote position in the original message in UTF-16 code units as specified by the sender */
+  /** Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them. */
+  rich_texts?: RichText[];
+  /** Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds. */
   position: number;
   /** True, if the quote was chosen manually by the message sender. Otherwise, the quote was added automatically by the server. */
   is_manual?: true;
@@ -707,6 +725,8 @@ export interface ExternalReplyInfo {
   video_note?: VideoNote;
   /** Message is a voice message, information about the file */
   voice?: Voice;
+  /** Message is an HTML widget, information about the widget */
+  widget?: Widget;
   /** True, if the message media is covered by a spoiler animation */
   has_media_spoiler?: true;
   /** Message is a shared contact, information about the contact */
@@ -753,7 +773,9 @@ export interface ReplyParameters {
   quote_parse_mode?: string;
   /** A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode. */
   quote_entities?: MessageEntity[];
-  /** Position of the quote in the original message in UTF-16 code units */
+  /** A list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with total length up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then quote, quote_parse_mode and quote_entities are ignored. */
+  quote_rich_texts?: RichText[];
+  /** Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds. */
   quote_position?: number;
 }
 
@@ -960,7 +982,7 @@ export interface VideoQuality {
   file_size?: number;
 }
 
-/** This object represents a video message (available in Telegram apps as of v.4.0). */
+/** This object represents a video message. */
 export interface VideoNote {
   /** Identifier for this file, which can be used to download or reuse the file */
   file_id: string;
@@ -988,6 +1010,22 @@ export interface Voice {
   mime_type?: string;
   /** File size in bytes */
   file_size?: number;
+}
+
+/** This object describes an HTML widget. */
+export interface Widget {
+  /** Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared */
+  id?: string;
+  /** Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble */
+  width?: number;
+  /** Height of the widget in logical pixels; omitted if the height of the widget isn't fixed */
+  height?: number;
+  /** HTML code of the widget */
+  html: string;
+  /** Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data. */
+  public_data?: string;
+  /** Data of the widget, which is specific to the message */
+  chat_data?: string;
 }
 
 /** This object represents a phone contact. */
@@ -1824,11 +1862,11 @@ export interface SuggestedPostParameters {
 }
 
 export interface EphemeralMessageParameters {
-  /** Identifier of the user who will receive the message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details. */
-  receiver_user_id: number;
-  /** Identifier of the callback query which triggered the message, if any */
+  /** Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter chat_id of the method is ignored. If specified together with callback_query_id, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details. */
+  receiver_user_id?: number;
+  /** Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery. */
   callback_query_id?: string;
-  /** Pass True if the ephemeral message must be shown in place of the original message */
+  /** Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage… methods. */
   replace_callback_query_message?: boolean;
 }
 
