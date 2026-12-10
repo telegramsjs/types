@@ -1,6 +1,6 @@
-import type { Chat, ChatAdministratorRights, User } from "./manageTypes";
-import type { MaybeInaccessibleMessage } from "./messageTypes";
-import type { TonWalletCard } from "./invoiceTypes";
+import type { Chat, ChatAdministratorRights, User } from "./manageTypes.js";
+import type { MaybeInaccessibleMessage } from "./messageTypes.js";
+import type { TonWalletCard } from "./invoiceTypes.js";
 
 /** This object represents one button of an inline keyboard. Exactly one of the optional fields must be used to specify type of the button. */
 export interface InlineKeyboardMarkup {

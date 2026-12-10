@@ -1,12 +1,12 @@
 import type { ReadStream } from "node:fs";
 import type { Buffer } from "node:buffer";
-import type { LanguageCode } from "./languageTypes";
-import type { InputChecklist } from "./checkListTask";
+import type { LanguageCode } from "./languageTypes.js";
+import type { InputChecklist } from "./checkListTask.js";
 import type {
   InlineQueryResult,
   InlineQueryResultsButton,
-} from "./inlineTypes";
-import type { InputRichMessage } from "./richTypes";
+} from "./inlineTypes.js";
+import type { InputRichMessage } from "./richTypes.js";
 import type {
   AcceptedGiftTypes,
   BotCommand,
@@ -25,7 +25,7 @@ import type {
   UserProfilePhotos,
   WebhookInfo,
   UserProfileAudios,
-} from "./manageTypes";
+} from "./manageTypes.js";
 import type {
   ForceReply,
   InlineKeyboardMarkup,
@@ -33,7 +33,7 @@ import type {
   ReplyKeyboardRemove,
   KeyboardButton,
   PreparedKeyboardButton,
-} from "./markupTypes";
+} from "./markupTypes.js";
 import type {
   EphemeralMessageParameters,
   File,
@@ -54,8 +54,8 @@ import type {
   StickerSet,
   Story,
   SuggestedPostParameters,
-} from "./messageTypes";
-import type { PassportElementError } from "./passportTypes";
+} from "./messageTypes.js";
+import type { PassportElementError } from "./passportTypes.js";
 import type {
   BotAccessSettings,
   Gifts,
@@ -65,16 +65,16 @@ import type {
   StarAmount,
   StarTransactions,
   UniqueGift,
-} from "./invoiceTypes";
+} from "./invoiceTypes.js";
 import type {
   BotCommandScope,
   BotDescription,
   BotName,
   BotShortDescription,
   MenuButton,
-} from "./botCommandTypes";
-import type { StoryArea } from "./storyTypes.ts";
-import type { Update } from "./updateTypes";
+} from "./botCommandTypes.js";
+import type { StoryArea } from "./storyTypes.js";
+import type { Update } from "./updateTypes.js";
 
 /** Wrapper type to bundle all methods of the Telegram Bot API */
 export type ApiMethods = {

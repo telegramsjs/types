@@ -1,11 +1,11 @@
-import type { Chat, User } from "./manageTypes";
+import type { Chat, User } from "./manageTypes.js";
 import type {
   Message,
   MessageEntity,
   PaidMedia,
   Sticker,
-} from "./messageTypes";
-import type { AreaPosition } from "./storyTypes";
+} from "./messageTypes.js";
+import type { AreaPosition } from "./storyTypes.js";
 
 /** This object represents a portion of the price for goods or services. */
 export interface LabeledPrice {

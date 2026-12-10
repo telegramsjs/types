@@ -1,4 +1,4 @@
-import type { WebAppInfo } from "./markupTypes";
+import type { WebAppInfo } from "./markupTypes.js";
 
 /**
  * This interface represents the name of the bot.

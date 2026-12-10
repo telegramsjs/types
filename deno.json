@@ -1,0 +1,10 @@
+{
+  "name": "@telegramts/types",
+  "version": "1.34.0",
+  "license": "MIT",
+  "exports": "./src/index.d.ts",
+  "unstable": ["sloppy-imports"],
+  "publish": {
+    "include": ["src/**/*.d.ts", "README.md", "LICENSE"]
+  }
+}

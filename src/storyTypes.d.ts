@@ -1,4 +1,4 @@
-import type { ReactionType } from "./messageTypes";
+import type { ReactionType } from "./messageTypes.js";
 
 /** Describes the position of a rectangle area on a story media or a TON wallet card. */
 export interface AreaPosition {

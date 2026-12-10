@@ -1,11 +1,11 @@
-import type { User } from "./manageTypes";
+import type { User } from "./manageTypes.js";
 import type {
   CopyTextButton,
   DisabledButton,
   LoginUrl,
   SwitchInlineQueryChosenChat,
   WebAppInfo,
-} from "./markupTypes";
+} from "./markupTypes.js";
 import type {
   Animation,
   Audio,
@@ -14,7 +14,7 @@ import type {
   PhotoSize,
   Video,
   Voice,
-} from "./messageTypes";
+} from "./messageTypes.js";
 import type {
   InputMediaAnimation,
   InputMediaAudio,
@@ -22,7 +22,7 @@ import type {
   InputMediaPhoto,
   InputMediaVideo,
   InputMediaVoiceNote,
-} from "./apiMethodsTypes";
+} from "./apiMethodsTypes.js";
 
 /** Describes a rich message to be sent. Exactly one of the fields html, markdown, or blocks must be used.
  *

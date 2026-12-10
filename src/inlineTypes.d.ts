@@ -1,13 +1,13 @@
-import type { Chat, User } from "./manageTypes";
-import type { InlineKeyboardMarkup, WebAppInfo } from "./markupTypes";
+import type { Chat, User } from "./manageTypes.js";
+import type { InlineKeyboardMarkup, WebAppInfo } from "./markupTypes.js";
 import type {
   LinkPreviewOptions,
   Location,
   MessageEntity,
   ParseMode,
-} from "./messageTypes";
-import type { LabeledPrice } from "./invoiceTypes";
-import type { InputRichMessage } from "./richTypes";
+} from "./messageTypes.js";
+import type { LabeledPrice } from "./invoiceTypes.js";
+import type { InputRichMessage } from "./richTypes.js";
 
 /** This object represents an incoming inline query. When the user sends an empty query, your bot could return some default or trending results. */
 export interface InlineQuery {

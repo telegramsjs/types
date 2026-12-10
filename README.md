@@ -18,4 +18,20 @@ Key Features:
 
 Join the `telegramsjs` community and make building Telegram bots even easier with `@telegram.ts/types`!
 
+## Installation
+
+```bash
+npm install @telegram.ts/types
+```
+
+Deno ([JSR](https://jsr.io/@telegramts/types)):
+
+```bash
+deno add jsr:@telegramts/types
+```
+
+```ts
+import type { Message, Update } from "jsr:@telegramts/types";
+```
+
 `@telegram.ts/types` is based on the source code of [@grammyjs/types](https://www.npmjs.com/package/@grammyjs/types?activeTab=readme), with proper attribution and adherence to the original author's licensing terms.

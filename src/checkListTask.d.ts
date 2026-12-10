@@ -1,5 +1,5 @@
-import type { Chat, User } from "./manageTypes";
-import type { Message, MessageEntity, ParseMode } from "./messageTypes";
+import type { Chat, User } from "./manageTypes.js";
+import type { Message, MessageEntity, ParseMode } from "./messageTypes.js";
 
 /** Describes a task in a checklist. */
 export interface ChecklistTask {

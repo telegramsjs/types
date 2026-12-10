@@ -1,11 +1,11 @@
-import type { InlineKeyboardMarkup } from "./markupTypes";
-import type { PassportData } from "./passportTypes";
-import type { LanguageCode } from "./languageTypes";
+import type { InlineKeyboardMarkup } from "./markupTypes.js";
+import type { PassportData } from "./passportTypes.js";
+import type { LanguageCode } from "./languageTypes.js";
 import type {
   Checklist,
   ChecklistTasksAdded,
   ChecklistTasksDone,
-} from "./checkListTask";
+} from "./checkListTask.js";
 import type {
   Chat,
   ChatOwnerChanged,
@@ -15,7 +15,7 @@ import type {
   CommunityChatJoined,
   ManagedBotCreated,
   User,
-} from "./manageTypes";
+} from "./manageTypes.js";
 import type {
   GiftInfo,
   Invoice,
@@ -32,8 +32,8 @@ import type {
   SuggestedPostRefunded,
   TonWalletTransfer,
   UniqueGiftInfo,
-} from "./invoiceTypes";
-import type { RichBlock, RichText } from "./richTypes";
+} from "./invoiceTypes.js";
+import type { RichBlock, RichText } from "./richTypes.js";
 
 type MsgWith<P extends keyof Message> = Record<P, NonNullable<Message[P]>>;
 

@@ -1,4 +1,4 @@
-import type { ChosenInlineResult, InlineQuery } from "./inlineTypes";
+import type { ChosenInlineResult, InlineQuery } from "./inlineTypes.js";
 import type {
   User,
   Chat,
@@ -10,12 +10,12 @@ import type {
   BusinessMessagesDeleted,
   ManagedBotUpdated,
   BotSubscriptionUpdated,
-} from "./manageTypes";
+} from "./manageTypes.js";
 import type {
   CallbackQuery,
   SharedWidgetQuery,
   WidgetQuery,
-} from "./markupTypes";
+} from "./markupTypes.js";
 import type {
   Message,
   MessageGenerationStopped,
@@ -23,12 +23,12 @@ import type {
   MessageReactionUpdated,
   Poll,
   PollAnswer,
-} from "./messageTypes";
+} from "./messageTypes.js";
 import type {
   PaidMediaPurchased,
   PreCheckoutQuery,
   ShippingQuery,
-} from "./invoiceTypes";
+} from "./invoiceTypes.js";
 
 /** Internal namespace used to make some message types more accurate */
 export declare namespace Update {

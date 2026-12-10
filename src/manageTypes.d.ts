@@ -5,15 +5,15 @@ import type {
   PhotoSize,
   ReactionType,
   Sticker,
-} from "./messageTypes";
-import type { LanguageCode } from "./languageTypes";
+} from "./messageTypes.js";
+import type { LanguageCode } from "./languageTypes.js";
 import type {
   TonWalletCard,
   UniqueGift,
   UniqueGiftBackdropColors,
   UniqueGiftColors,
-} from "./invoiceTypes";
-import type { Update } from "./updateTypes";
+} from "./invoiceTypes.js";
+import type { Update } from "./updateTypes.js";
 
 /** Describes the current status of a webhook. */
 export interface WebhookInfo {
